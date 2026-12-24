@@ -72,12 +72,12 @@ async function save() {
 <style scoped>
 .follow-up-editor {
   padding: 18px;
-  color: #374151;
+  color: var(--ui-color-foreground, #374151);
   font-size: 13px;
 }
 .follow-up-editor__intro {
   margin: 0 0 18px;
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted, #6b7280);
 }
 .follow-up-editor label {
   display: block;
@@ -90,21 +90,21 @@ async function save() {
   width: 100%;
   min-height: 140px;
   resize: vertical;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--ui-color-border, #e5e7eb);
   border-radius: 6px;
   padding: 10px 12px;
-  background: #fff;
+  background: var(--ui-color-surface, #fff);
   color: inherit;
   font: inherit;
   line-height: 1.8;
 }
 .follow-up-editor textarea:focus {
-  outline: 2px solid #bae6fd;
+  outline: 2px solid var(--ui-color-primary, #bae6fd);
   outline-offset: 1px;
-  border-color: #0284c7;
+  border-color: var(--ui-color-primary, #0284c7);
 }
 .follow-up-editor textarea::placeholder {
-  color: #9ca3af;
+  color: var(--ui-color-foreground-subtle, #9ca3af);
 }
 .follow-up-editor__hint {
   display: flex;
@@ -112,7 +112,7 @@ async function save() {
   justify-content: space-between;
   gap: 8px;
   margin-top: 10px;
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted, #6b7280);
   font-size: 12px;
 }
 </style>

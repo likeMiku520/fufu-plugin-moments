@@ -9,7 +9,7 @@
   border: 0;
   padding: 0;
   background: transparent;
-  color: #374151;
+  color: var(--ui-color-foreground-secondary, #374151);
   cursor: pointer;
   font-size: 16px;
   line-height: 1;
@@ -23,7 +23,7 @@
   grid-template-columns: 1fr 1fr 1fr;
   grid-template-rows: 1fr 1fr 1fr;
   place-items: center;
-  background: rgb(17 24 39 / 0.35);
+  background: var(--ui-color-scrim, rgb(17 24 39 / 0.35));
 }
 
 .moments-media-arrow {
@@ -34,14 +34,14 @@
   height: 24px;
   border: 0;
   border-radius: 9999px;
-  background: rgb(255 255 255 / 0.92);
-  color: #374151;
+  background: var(--ui-color-surface, rgb(255 255 255 / 0.92));
+  color: var(--ui-color-foreground-secondary, #374151);
   cursor: pointer;
   font-size: 14px;
   line-height: 1;
   &:hover:not(:disabled) {
-    background: #e5e7eb;
-    color: #111827;
+    background: var(--ui-color-surface-muted, #e5e7eb);
+    color: var(--ui-color-foreground, #111827);
   }
   &:disabled {
     opacity: 0.3;

@@ -53,8 +53,10 @@ const handleCloseTag = (event: Event) => {
 <template>
   <VDropdown ref="dropdown" :classes="[':uno: !p-0']" @show="refetch">
     <div
-      class=":uno: group flex cursor-pointer select-none items-center border rounded-lg px-3 text-sm text-gray-700 leading-9 hover:text-black"
-      :class="{ ':uno: font-semibold text-gray-700': modelValue !== undefined }"
+      class=":uno: group flex cursor-pointer select-none items-center border border-[var(--ui-color-border,#e5e7eb)] rounded-lg px-3 text-sm text-[var(--ui-color-foreground-secondary,#4b5563)] leading-9 hover:text-[var(--ui-color-foreground,#111827)]"
+      :class="{
+        ':uno: font-semibold text-[var(--ui-color-foreground,#111827)]': modelValue !== undefined,
+      }"
     >
       <span v-if="!modelValue" class=":uno: mr-0.5">
         {{ label }}
@@ -71,7 +73,9 @@ const handleCloseTag = (event: Event) => {
     </div>
     <template #popper>
       <div class=":uno: h-96 w-80">
-        <div class=":uno: border-b border-b-gray-100 bg-white p-4">
+        <div
+          class=":uno: border-b border-b-[var(--ui-color-border,#f3f4f6)] bg-[var(--ui-color-surface,#fff)] p-4"
+        >
           <FormKit
             id="tagFilterDropdownInput"
             v-model="keyword"

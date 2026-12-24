@@ -41,9 +41,9 @@ const handleClear = (event: Event) => {
 <template>
   <VDropdown>
     <div
-      class=":uno: group flex cursor-pointer select-none items-center border rounded-lg px-3 text-sm text-gray-700 leading-9 hover:text-black"
+      class=":uno: group flex cursor-pointer select-none items-center border border-[var(--ui-color-border,#e5e7eb)] rounded-lg px-3 text-sm text-[var(--ui-color-foreground-secondary,#4b5563)] leading-9 hover:text-[var(--ui-color-foreground,#111827)]"
       :class="{
-        ':uno: font-semibold text-gray-700': modelValue !== undefined,
+        ':uno: font-semibold text-[var(--ui-color-foreground,#111827)]': modelValue !== undefined,
       }"
     >
       <span v-if="!selectedItem" class=":uno: mr-0.5">

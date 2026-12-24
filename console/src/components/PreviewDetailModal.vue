@@ -30,7 +30,9 @@ const modal = ref<InstanceType<typeof VModal> | null>(null);
     <template #actions>
       <slot name="actions"></slot>
     </template>
-    <div class=":uno: h-full flex items-center justify-center overflow-hidden bg-white">
+    <div
+      class=":uno: h-full flex items-center justify-center overflow-hidden bg-[var(--ui-color-surface,#fff)]"
+    >
       <template v-if="props.media.type === 'PHOTO'">
         <img :src="media?.url" class=":uno: h-full w-auto" />
       </template>

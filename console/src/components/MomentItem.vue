@@ -85,7 +85,9 @@ const handleApproved = async () => {
 </script>
 <template>
   <div>
-    <div class=":uno: card preview relative shrink border-t border-gray-100 bg-white py-6">
+    <div
+      class=":uno: card preview relative shrink border-t border-[var(--ui-color-border,#f3f4f6)] bg-[var(--ui-color-surface,#fff)] py-6"
+    >
       <div class=":uno: flex items-start gap-3">
         <VAvatar
           :alt="owner?.displayName"
@@ -106,7 +108,9 @@ const handleApproved = async () => {
                   content: '私有访问',
                 }"
               >
-                <IconEyeOff class=":uno: text-xs text-gray-500" />
+                <IconEyeOff
+                  class=":uno: text-xs text-[var(--ui-color-foreground-muted,#6b7280)]"
+                />
               </div>
               <div>
                 <VStatusDot
@@ -116,7 +120,7 @@ const handleApproved = async () => {
                   animate
                 >
                   <template #text>
-                    <span class=":uno: text-xs text-gray-500">
+                    <span class=":uno: text-xs text-[var(--ui-color-foreground-muted,#6b7280)]">
                       {{ `待审核` }}
                     </span>
                   </template>
@@ -132,12 +136,12 @@ const handleApproved = async () => {
                     listedMoment?.moment.spec.releaseTime
                   )}`,
                 }"
-                class=":uno: mr-2 flex cursor-default items-center gap-1 text-xs text-gray-500"
+                class=":uno: mr-2 flex cursor-default items-center gap-1 text-xs text-[var(--ui-color-foreground-muted,#6b7280)]"
               >
                 <TablerClock class=":uno: size-3.5" />
                 <span>定时发布</span>
               </div>
-              <div class=":uno: mr-2 cursor-default text-xs text-gray-500">
+              <div class=":uno: mr-2 cursor-default text-xs text-[var(--ui-color-foreground-muted,#6b7280)]">
                 <span
                   v-tooltip="{
                     content: utils.date.format(listedMoment?.moment.spec.releaseTime),
@@ -148,10 +152,10 @@ const handleApproved = async () => {
               </div>
               <VDropdown v-permission="['plugin:moments:manage']" compute-transform-origin>
                 <div
-                  class=":uno: group flex cursor-pointer items-center justify-center rounded-full p-2 hover:bg-sky-600/10"
+                  class=":uno: group flex cursor-pointer items-center justify-center rounded-full p-2 hover:bg-[var(--ui-color-primary-soft,#e0f2fe)]"
                 >
                   <LucideMoreHorizontal
-                    class=":uno: size-full cursor-pointer text-base text-gray-600 group-hover:text-sky-600"
+                    class=":uno: size-full cursor-pointer text-base text-[var(--ui-color-foreground-secondary,#4b5563)] group-hover:text-[var(--ui-color-primary-strong,#0284c7)]"
                   />
                 </div>
                 <template #popper>

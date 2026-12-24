@@ -111,18 +111,18 @@ defineExpose({
   <div>
     <ul
       v-if="tags?.length"
-      class=":uno: relative max-h-72 w-52 overflow-y-auto overflow-y-auto rounded-md bg-white p-1 drop-shadow"
+      class=":uno: relative max-h-72 w-52 overflow-y-auto overflow-y-auto border border-[var(--ui-color-border,#e5e7eb)] rounded-md bg-[var(--ui-color-surface-elevated,#fff)] p-1 drop-shadow"
     >
       <li
         v-for="(tag, index) in tags"
         :id="`command-tag-item-${index}`"
         :key="index"
         :class="{ ':uno: is-selected': index === selectedIndex }"
-        class=":uno: group flex flex-row items-center gap-4 rounded p-1 hover:bg-gray-100"
+        class=":uno: group flex flex-row items-center gap-4 rounded p-1 hover:bg-[var(--ui-color-surface-muted,#f3f4f6)]"
         @click="handleSelectItem(index)"
       >
         <span
-          class=":uno: post-text text-xs text-gray-600 group-hover:text-gray-900 group-hover:font-medium"
+          class=":uno: post-text text-xs text-[var(--ui-color-foreground-secondary,#4b5563)] group-hover:text-[var(--ui-color-foreground,#111827)] group-hover:font-medium"
         >
           {{ tag }}
         </span>
@@ -132,11 +132,11 @@ defineExpose({
 </template>
 <style lang="scss">
 .group.is-selected {
-  background-color: rgb(243 244 246);
+  background-color: var(--ui-color-surface-muted, rgb(243 244 246));
 }
 
 .group.is-selected .post-text {
-  color: rgb(17 24 39);
+  color: var(--ui-color-foreground, rgb(17 24 39));
   font-weight: 500;
 }
 </style>

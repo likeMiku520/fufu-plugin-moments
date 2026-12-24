@@ -60,7 +60,7 @@ Halo 2.0 的瞬间管理插件，提供一个轻量级的内容发布功能，�
 
 ## 版本说明
 
-- 最新版本：[v1.4.0](https://github.com/likeMiku520/fufu-plugin-moments/releases/tag/v1.4.0) — 合入官方的心情、天气与后续记录功能，并保留定时发布、图片顺序调整、标签快速插入、单图按原图比例展示、自定义点赞数量和全部作者标签列表。
+- 最新版本：[v1.4.1](https://github.com/likeMiku520/fufu-plugin-moments/releases/tag/v1.4.1) — 适配 Halo 2.28.1 后台深色模式，Console 与个人中心的瞬间列表、发布编辑框及各类浮层改用 Halo 设计令牌并保留旧版本浅色回退，功能与数据模型保持不变。
 - 历史版本与每个版本的更新内容见 [Releases](https://github.com/likeMiku520/fufu-plugin-moments/releases)。
 
 ## 心情与天气

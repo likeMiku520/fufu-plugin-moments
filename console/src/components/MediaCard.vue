@@ -96,10 +96,10 @@ const getExtname = (type?: string) => {
         </video>
         <div
           v-else
-          class=":uno: size-full flex flex-col items-center justify-center bg-gray-100 space-y-1"
+          class=":uno: size-full flex flex-col items-center justify-center bg-[var(--ui-color-surface-muted,#f3f4f6)] space-y-1"
         >
           <LucideFileVideo />
-          <span class=":uno: text-xs text-gray-500 font-sans">
+          <span class=":uno: text-xs text-[var(--ui-color-foreground-muted,#6b7280)] font-sans">
             {{ getExtname(media.originType) }}
           </span>
         </div>
@@ -112,10 +112,10 @@ const getExtname = (type?: string) => {
         </audio>
         <div
           v-else
-          class=":uno: size-full flex flex-col items-center justify-center bg-gray-100 space-y-1"
+          class=":uno: size-full flex flex-col items-center justify-center bg-[var(--ui-color-surface-muted,#f3f4f6)] space-y-1"
         >
           <LucideFileAudio />
-          <span class=":uno: text-xs text-gray-500 font-sans">
+          <span class=":uno: text-xs text-[var(--ui-color-foreground-muted,#6b7280)] font-sans">
             {{ getExtname(media.originType) }}
           </span>
         </div>
@@ -177,7 +177,10 @@ const getExtname = (type?: string) => {
     </div>
 
     <label class=":uno: absolute right-1 top-1 cursor-pointer">
-      <MingCloseCircle class=":uno: text-gray-700" @click="handleRemoveClick" />
+      <MingCloseCircle
+        class=":uno: text-[var(--ui-color-foreground-secondary,#374151)]"
+        @click="handleRemoveClick"
+      />
     </label>
   </div>
 </template>

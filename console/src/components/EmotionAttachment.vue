@@ -33,7 +33,7 @@ const emotion = computed(() => normalizeEmotion(props.value));
   align-items: center;
   gap: 8px 14px;
   margin-top: 14px;
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted, #6b7280);
   font-size: 12px;
   line-height: 1.7;
 }
@@ -54,5 +54,9 @@ const emotion = computed(() => normalizeEmotion(props.value));
   border-radius: 12px;
   background: #f8f5fc;
   color: #785c94;
+}
+[data-theme="dark"] .moment-emotion__mood {
+  background: rgb(120 92 148 / 0.28);
+  color: #d8c7ea;
 }
 </style>

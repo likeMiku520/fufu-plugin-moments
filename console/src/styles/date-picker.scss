@@ -4,11 +4,11 @@
   max-height: var(--reka-popper-available-height);
   overflow: auto;
   padding: 12px;
-  border: 1px solid #eaecf0;
+  border: 1px solid var(--ui-color-border, #eaecf0);
   border-radius: 6px;
-  background: white;
-  color: #374151;
-  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  background: var(--ui-color-surface, #fff);
+  color: var(--ui-color-foreground, #374151);
+  box-shadow: var(--ui-shadow-md, 0 4px 6px -1px rgb(0 0 0 / 0.1));
   font-size: 14px;
 }
 .moments-calendar-header,
@@ -33,7 +33,7 @@
 }
 .moments-calendar-weekday {
   height: 32px;
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted, #6b7280);
   font-size: 12px;
   font-weight: 400;
 }
@@ -52,10 +52,10 @@
   cursor: pointer;
   font-size: 12px;
   &:hover {
-    background: #f3f4f6;
+    background: var(--ui-color-surface-muted, #f3f4f6);
   }
   &:focus-visible {
-    outline: 2px solid #4ccba0;
+    outline: 2px solid var(--ui-color-primary, #4ccba0);
     outline-offset: -2px;
   }
   &[data-disabled] {
@@ -65,7 +65,7 @@
 }
 .moments-calendar-day {
   &[data-outside-view] {
-    color: #6b7280;
+    color: var(--ui-color-foreground-muted, #6b7280);
   }
   &[data-today] {
     font-weight: 700;
@@ -74,26 +74,26 @@
   }
   &[data-selected],
   &[data-highlighted] {
-    background: #e9f8f2;
-    color: #0e1731;
+    background: var(--ui-color-primary-soft, #e9f8f2);
+    color: var(--ui-color-foreground, #0e1731);
   }
   &[data-selection-start],
   &[data-selection-end],
   &.moments-calendar-single-day[data-selected] {
-    background: #4ccba0;
-    color: #0e1731;
+    background: var(--ui-color-primary, #4ccba0);
+    color: var(--ui-color-primary-foreground, #0e1731);
   }
 }
 .moments-date-field-row,
 .moments-date-actions {
   margin-top: 12px;
   padding-top: 12px;
-  border-top: 1px solid #f3f4f6;
+  border-top: 1px solid var(--ui-color-border, #f3f4f6);
 }
 .moments-date-field {
   display: inline-flex;
   align-items: center;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--ui-color-input, #d1d5db);
   border-radius: 4px;
   padding: 6px;
   font-size: 12px;
@@ -103,8 +103,8 @@
   padding: 0 1px;
   font-variant-numeric: tabular-nums;
   &:focus {
-    background: #e9f8f2;
-    outline: 1px solid #4ccba0;
+    background: var(--ui-color-primary-soft, #e9f8f2);
+    outline: 1px solid var(--ui-color-primary, #4ccba0);
   }
 }
 .moments-date-text-button {
@@ -113,10 +113,10 @@
   font-size: 12px;
   cursor: pointer;
   &:hover {
-    background: #f3f4f6;
+    background: var(--ui-color-surface-muted, #f3f4f6);
   }
   &:focus-visible {
-    outline: 2px solid #4ccba0;
+    outline: 2px solid var(--ui-color-primary, #4ccba0);
   }
 }
 .moments-date-presets {

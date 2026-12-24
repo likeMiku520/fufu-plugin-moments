@@ -494,7 +494,9 @@ function handleKeydown(event: KeyboardEvent) {
 </script>
 
 <template>
-  <div class=":uno: card shrink overflow-hidden border rounded-md bg-white">
+  <div
+    class=":uno: card shrink overflow-hidden border border-[var(--ui-color-border,#e5e7eb)] rounded-md bg-[var(--ui-color-surface,#fff)]"
+  >
     <AttachmentSelectorModal
       v-if="attachmentSelectorModal"
       v-permission="['system:attachments:view']"
@@ -523,7 +525,7 @@ function handleKeydown(event: KeyboardEvent) {
         <li
           v-for="(media, index) in formState.spec.content.medium"
           :key="media.url"
-          class=":uno: inline-block overflow-hidden border rounded-md"
+          class=":uno: inline-block overflow-hidden border border-[var(--ui-color-border,#e5e7eb)] rounded-md"
         >
           <MediaCard
             :media="media"
@@ -538,15 +540,19 @@ function handleKeydown(event: KeyboardEvent) {
         </li>
       </ul>
     </div>
-    <div class=":uno: flex flex-wrap justify-between gap-2 bg-white px-3.5 py-2">
+    <div
+      class=":uno: flex flex-wrap justify-between gap-2 bg-[var(--ui-color-surface,#fff)] px-3.5 py-2"
+    >
       <div class=":uno: flex items-center gap-1">
         <div class=":uno: h-fit">
           <button
             type="button"
-            class=":uno: group flex cursor-pointer items-center justify-center rounded-full p-2 hover:bg-sky-600/10"
+            class=":uno: group flex cursor-pointer items-center justify-center rounded-full p-2 hover:bg-[var(--ui-color-primary-soft,#e0f2fe)]"
             @click="addMediumVerify() && (attachmentSelectorModal = true)"
           >
-            <TablerPhoto class=":uno: size-full text-base text-gray-600 group-hover:text-sky-600" />
+            <TablerPhoto
+              class=":uno: size-full text-base text-[var(--ui-color-foreground-secondary,#4b5563)] group-hover:text-[var(--ui-color-primary-strong,#0284c7)]"
+            />
           </button>
         </div>
 
@@ -554,12 +560,12 @@ function handleKeydown(event: KeyboardEvent) {
           <VDropdown @show="refetchTags()">
             <button
               type="button"
-              class=":uno: group flex cursor-pointer items-center justify-center rounded-full p-2 disabled:cursor-default hover:bg-sky-600/10 disabled:hover:bg-transparent"
+              class=":uno: group flex cursor-pointer items-center justify-center rounded-full p-2 disabled:cursor-default hover:bg-[var(--ui-color-primary-soft,#e0f2fe)] disabled:hover:bg-transparent"
               :disabled="!momentEditor"
               v-tooltip="'插入标签'"
             >
               <TablerTag
-                class=":uno: size-full text-base text-gray-600 group-hover:text-sky-600"
+                class=":uno: size-full text-base text-[var(--ui-color-foreground-secondary,#4b5563)] group-hover:text-[var(--ui-color-primary-strong,#0284c7)]"
                 :class="{ ':uno: opacity-50': !momentEditor }"
               />
             </button>
@@ -570,7 +576,12 @@ function handleKeydown(event: KeyboardEvent) {
                     {{ tag }}
                   </VDropdownItem>
                 </template>
-                <div v-else class=":uno: px-3 py-2 text-xs text-gray-500">暂无标签</div>
+                <div
+                  v-else
+                  class=":uno: px-3 py-2 text-xs text-[var(--ui-color-foreground-muted,#6b7280)]"
+                >
+                  暂无标签
+                </div>
               </div>
             </template>
           </VDropdown>
@@ -588,7 +599,7 @@ function handleKeydown(event: KeyboardEvent) {
             <PopoverTrigger as-child>
               <button
                 type="button"
-                class=":uno: group inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full p-2 text-gray-600 hover:bg-sky-600/10 hover:text-sky-600 focus-visible:outline-sky-600"
+                class=":uno: group inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full p-2 text-[var(--ui-color-foreground-secondary,#4b5563)] hover:bg-[var(--ui-color-primary-soft,#e0f2fe)] hover:text-[var(--ui-color-primary-strong,#0284c7)] focus-visible:outline-[var(--ui-color-primary,#0284c7)]"
                 :title="`点赞数量：${upvoteCount}`"
                 :aria-label="`修改点赞数量，当前 ${upvoteCount}`"
               >
@@ -603,7 +614,10 @@ function handleKeydown(event: KeyboardEvent) {
               :collision-padding="8"
               aria-label="修改点赞数量"
             >
-              <label class=":uno: text-xs text-gray-600" for="moments-upvote-input">
+              <label
+                class=":uno: text-xs text-[var(--ui-color-foreground-secondary,#4b5563)]"
+                for="moments-upvote-input"
+              >
                 点赞数量
               </label>
               <input
@@ -643,24 +657,24 @@ function handleKeydown(event: KeyboardEvent) {
           class=":uno: group flex cursor-pointer items-center justify-center rounded-full p-2"
           :class="
             formState.spec.visible === 'PRIVATE'
-              ? ':uno: hover:bg-red-600/10'
-              : ':uno: hover:bg-green-600/10'
+              ? ':uno: hover:bg-[var(--ui-color-danger-soft,#fee2e2)]'
+              : ':uno: hover:bg-[var(--ui-color-success-soft,#dcfce7)]'
           "
           @click="handleToggleVisible()"
         >
           <IconEyeOff
             v-if="formState.spec.visible === 'PRIVATE'"
-            class=":uno: size-full text-base text-gray-600 group-hover:text-red-600"
+            class=":uno: size-full text-base text-[var(--ui-color-foreground-secondary,#4b5563)] group-hover:text-[var(--ui-color-danger,#dc2626)]"
           />
           <IconEye
             v-else
-            class=":uno: size-full text-base text-gray-600 group-hover:text-green-600"
+            class=":uno: size-full text-base text-[var(--ui-color-foreground-secondary,#4b5563)] group-hover:text-[var(--ui-color-success,#16a34a)]"
           />
         </div>
 
         <button
           v-if="isUpdateMode"
-          class=":uno: h-7 inline-flex cursor-pointer items-center rounded px-3 text-gray-600 hover:bg-sky-600/10 hover:text-sky-600"
+          class=":uno: h-7 inline-flex cursor-pointer items-center rounded px-3 text-[var(--ui-color-foreground-secondary,#4b5563)] hover:bg-[var(--ui-color-primary-soft,#e0f2fe)] hover:text-[var(--ui-color-primary-strong,#0284c7)]"
           @click="handlerCancel"
         >
           <span class=":uno: text-xs"> 取消 </span>

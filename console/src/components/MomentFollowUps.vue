@@ -71,7 +71,7 @@ function onSaved(moment: Moment) {
   margin-top: 16px;
 }
 .moment-follow-ups__timeline {
-  border-left: 2px solid #bae6fd;
+  border-left: 2px solid var(--ui-color-primary, #bae6fd);
   padding-left: 14px;
 }
 .moment-follow-ups h3 {
@@ -79,7 +79,7 @@ function onSaved(moment: Moment) {
   align-items: center;
   gap: 6px;
   margin: 0 0 12px;
-  color: #0284c7;
+  color: var(--ui-color-primary-strong, #0284c7);
   font-size: 12px;
   font-weight: 500;
 }
@@ -97,12 +97,12 @@ function onSaved(moment: Moment) {
   margin-top: 14px;
 }
 .moment-follow-ups time {
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted, #6b7280);
   font-size: 11px;
 }
 .moment-follow-ups p {
   margin: 4px 0 0;
-  color: #4b5563;
+  color: var(--ui-color-foreground-secondary, #4b5563);
   font-size: 13px;
   line-height: 1.8;
   white-space: pre-wrap;
@@ -116,15 +116,15 @@ function onSaved(moment: Moment) {
   padding: 4px 0;
   border: 0;
   background: transparent;
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted, #6b7280);
   font-size: 12px;
   cursor: pointer;
 }
 .moment-follow-ups__append:hover {
-  color: #0284c7;
+  color: var(--ui-color-primary-strong, #0284c7);
 }
 .moment-follow-ups__append:focus-visible {
-  outline: 2px solid #0284c7;
+  outline: 2px solid var(--ui-color-primary, #0284c7);
   outline-offset: 4px;
   border-radius: 2px;
 }

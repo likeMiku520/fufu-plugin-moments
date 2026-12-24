@@ -169,7 +169,7 @@ defineOptions({
         <li
           v-for="(media, index) in moment.moment.spec.content.medium"
           :key="index"
-          class=":uno: inline-block cursor-pointer overflow-hidden border rounded-md"
+          class=":uno: inline-block cursor-pointer overflow-hidden border border-[var(--ui-color-border,#e5e7eb)] rounded-md"
         >
           <div
             :class="singlePhoto ? ':uno: w-full' : ':uno: aspect-square'"
@@ -184,20 +184,20 @@ defineOptions({
             </template>
             <template v-else-if="media.type == 'VIDEO'">
               <div
-                class=":uno: size-full flex flex-col items-center justify-center bg-gray-100 space-y-1"
+                class=":uno: size-full flex flex-col items-center justify-center bg-[var(--ui-color-surface-muted,#f3f4f6)] space-y-1"
               >
                 <LucideFileVideo />
-                <span class=":uno: text-xs text-gray-500 font-sans">
+                <span class=":uno: text-xs text-[var(--ui-color-foreground-muted,#6b7280)] font-sans">
                   {{ getExtname(media.originType) }}
                 </span>
               </div>
             </template>
             <template v-else-if="media.type == 'AUDIO'">
               <div
-                class=":uno: size-full flex flex-col items-center justify-center bg-gray-100 space-y-1"
+                class=":uno: size-full flex flex-col items-center justify-center bg-[var(--ui-color-surface-muted,#f3f4f6)] space-y-1"
               >
                 <LucideFileAudio />
-                <span class=":uno: text-xs text-gray-500 font-sans">
+                <span class=":uno: text-xs text-[var(--ui-color-foreground-muted,#6b7280)] font-sans">
                   {{ getExtname(media.originType) }}
                 </span>
               </div>
@@ -212,12 +212,14 @@ defineOptions({
     <MomentFollowUps :moment="moment.moment" :uc="uc" />
 
     <div class=":uno: mt-4 flex items-center gap-3">
-      <div class=":uno: inline-flex items-center gap-1 text-gray-600 hover:text-gray-900">
+      <div
+        class=":uno: inline-flex items-center gap-1 text-[var(--ui-color-foreground-secondary,#4b5563)] hover:text-[var(--ui-color-foreground,#111827)]"
+      >
         <RiHeart3Line />
         <span class=":uno: text-sm">{{ moment.stats.upvote }}</span>
       </div>
       <div
-        class=":uno: group inline-flex cursor-pointer items-center gap-1 text-gray-600 hover:text-gray-900"
+        class=":uno: group inline-flex cursor-pointer items-center gap-1 text-[var(--ui-color-foreground-secondary,#4b5563)] hover:text-[var(--ui-color-foreground,#111827)]"
         @click="handleOpenCommentList"
       >
         <IconMessage />

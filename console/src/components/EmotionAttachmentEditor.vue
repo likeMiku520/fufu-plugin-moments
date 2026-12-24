@@ -115,16 +115,18 @@ async function locate() {
         aria-label="心情与天气"
         :aria-busy="loading"
         :disabled="disabled"
-        class=":uno: group flex cursor-pointer items-center justify-center rounded-full p-2 hover:bg-sky-600/10 focus-visible:outline-2 focus-visible:outline-sky-600"
-        :class="{ ':uno: bg-sky-600/10': expanded || !!normalizeEmotion(model) }"
+        class=":uno: group flex cursor-pointer items-center justify-center rounded-full p-2 hover:bg-[var(--ui-color-primary-soft,#e0f2fe)] focus-visible:outline-2 focus-visible:outline-[var(--ui-color-primary,#0284c7)]"
+        :class="{
+          ':uno: bg-[var(--ui-color-primary-soft,#e0f2fe)]': expanded || !!normalizeEmotion(model),
+        }"
       >
         <Heart
           aria-hidden="true"
           class=":uno: text-base"
           :class="
             expanded || normalizeEmotion(model)
-              ? ':uno: text-sky-600'
-              : ':uno: text-gray-600 group-hover:text-sky-600'
+              ? ':uno: text-[var(--ui-color-primary-strong,#0284c7)]'
+              : ':uno: text-[var(--ui-color-foreground-secondary,#4b5563)] group-hover:text-[var(--ui-color-primary-strong,#0284c7)]'
           "
         />
       </button>
@@ -236,11 +238,11 @@ async function locate() {
   box-sizing: border-box;
   overflow: hidden;
   padding: 14px;
-  border: 1px solid #eaecf0;
+  border: 1px solid var(--ui-color-border, #eaecf0);
   border-radius: 8px;
-  background: #fff;
-  box-shadow: 0 4px 12px rgb(0 0 0 / 0.12);
-  color: #374151;
+  background: var(--ui-color-surface, #fff);
+  box-shadow: var(--ui-shadow-md, 0 4px 12px rgb(0 0 0 / 0.12));
+  color: var(--ui-color-foreground, #374151);
   font-size: 12px;
 }
 .emotion-editor button {
@@ -253,7 +255,7 @@ async function locate() {
 }
 .emotion-editor button:focus-visible,
 .emotion-editor input:focus-visible {
-  outline: 2px solid #0284c7;
+  outline: 2px solid var(--ui-color-primary, #0284c7);
   outline-offset: 3px;
 }
 .emotion-editor__bar {
@@ -264,7 +266,7 @@ async function locate() {
   gap: 12px;
 }
 .emotion-editor__title {
-  color: #0284c7;
+  color: var(--ui-color-primary-strong, #0284c7);
   font-weight: 500;
 }
 .emotion-editor__close {
@@ -275,10 +277,10 @@ async function locate() {
   border: 0;
   border-radius: 4px;
   background: transparent;
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted, #6b7280);
 }
 .emotion-editor__close:hover {
-  background: #f3f4f6;
+  background: var(--ui-color-surface-muted, #f3f4f6);
 }
 .emotion-editor__close svg {
   width: 16px;
@@ -287,10 +289,10 @@ async function locate() {
 .emotion-editor__clear {
   border: 0;
   background: transparent;
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted, #6b7280);
 }
 .emotion-editor__clear:hover {
-  color: #0284c7;
+  color: var(--ui-color-primary-strong, #0284c7);
 }
 .emotion-editor__panel {
   min-height: 0;
@@ -303,11 +305,11 @@ async function locate() {
   align-items: center;
   justify-content: space-between;
   padding-top: 12px;
-  border-top: 1px solid #eaecf0;
+  border-top: 1px solid var(--ui-color-border, #eaecf0);
 }
 .emotion-editor__intro {
   margin: 0 0 14px;
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted, #6b7280);
 }
 .emotion-editor fieldset {
   min-width: 0;
@@ -325,17 +327,17 @@ async function locate() {
   gap: 7px;
 }
 .emotion-editor__moods button {
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--ui-color-border, #e5e7eb);
   border-radius: 16px;
-  background: #fff;
+  background: var(--ui-color-surface, #fff);
   padding: 5px 11px;
-  color: #4b5563;
+  color: var(--ui-color-foreground-secondary, #4b5563);
 }
 .emotion-editor__moods button:hover,
 .emotion-editor__moods button[aria-pressed="true"] {
-  border-color: #7dd3fc;
-  background: #f0f9ff;
-  color: #0284c7;
+  border-color: var(--ui-color-primary, #7dd3fc);
+  background: var(--ui-color-primary-soft, #f0f9ff);
+  color: var(--ui-color-primary-strong, #0284c7);
 }
 .emotion-editor__fields {
   display: grid;
@@ -351,25 +353,25 @@ async function locate() {
 .emotion-editor__fields input {
   width: 100%;
   box-sizing: border-box;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--ui-color-border, #e5e7eb);
   border-radius: 6px;
   padding: 8px 10px;
-  color: #374151;
-  background: #fff;
+  color: var(--ui-color-foreground, #374151);
+  background: var(--ui-color-surface, #fff);
   font: inherit;
 }
 .emotion-editor__fields input::placeholder {
-  color: #9ca3af;
+  color: var(--ui-color-foreground-subtle, #9ca3af);
 }
 .emotion-editor__locate {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  border: 1px solid #bae6fd;
+  border: 1px solid var(--ui-color-primary, #bae6fd);
   border-radius: 6px;
   padding: 7px 10px;
-  background: #f0f9ff;
-  color: #0284c7;
+  background: var(--ui-color-primary-soft, #f0f9ff);
+  color: var(--ui-color-primary-strong, #0284c7);
 }
 .emotion-editor__locate svg {
   width: 14px;
@@ -377,13 +379,13 @@ async function locate() {
 }
 .emotion-editor__message {
   margin: 10px 0 0;
-  color: #0284c7;
+  color: var(--ui-color-primary-strong, #0284c7);
 }
 .emotion-editor__note {
   margin: 10px 0 0;
   font-size: 11px;
   line-height: 1.7;
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted, #6b7280);
 }
 .emotion-editor__note a {
   color: inherit;

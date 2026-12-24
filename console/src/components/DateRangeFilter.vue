@@ -81,7 +81,7 @@ function clear() {
     <DateRangePickerTrigger as-child>
       <button
         type="button"
-        class=":uno: inline-flex cursor-pointer items-center gap-2 border rounded-lg px-3 text-sm text-gray-700 leading-9 hover:text-black focus-visible:outline-sky-600"
+        class=":uno: inline-flex cursor-pointer items-center gap-2 border border-[var(--ui-color-border,#e5e7eb)] rounded-lg px-3 text-sm text-[var(--ui-color-foreground-secondary,#4b5563)] leading-9 hover:text-[var(--ui-color-foreground,#111827)] focus-visible:outline-[var(--ui-color-primary,#0284c7)]"
         :aria-label="label"
       >
         <Calendar class=":uno: size-4 shrink-0" />

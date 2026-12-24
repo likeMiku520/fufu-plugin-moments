@@ -188,7 +188,7 @@ usePluginShikiScriptLoader();
           </ul>
           <template v-else>
             <div class=":uno: h-full flex items-center justify-center">
-              <span class=":uno: text-gray-500">暂无数据</span>
+              <span class=":uno: text-[var(--ui-color-foreground-muted,#6b7280)]">暂无数据</span>
             </div>
           </template>
         </Transition>

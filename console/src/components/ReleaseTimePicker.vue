@@ -90,7 +90,7 @@ function reset() {
         type="button"
         :aria-label="label"
         :title="label"
-        class=":uno: group inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full p-2 text-gray-600 hover:bg-sky-600/10 hover:text-sky-600 focus-visible:outline-sky-600"
+        class=":uno: group inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full p-2 text-[var(--ui-color-foreground-secondary,#4b5563)] hover:bg-[var(--ui-color-primary-soft,#e0f2fe)] hover:text-[var(--ui-color-primary-strong,#0284c7)] focus-visible:outline-[var(--ui-color-primary,#0284c7)]"
       >
         <Clock class=":uno: size-4 shrink-0" />
         <span v-if="model" class=":uno: whitespace-nowrap text-xs tabular-nums">{{ label }}</span>
@@ -149,7 +149,9 @@ function reset() {
         </div>
       </DatePickerCalendar>
       <div class=":uno: moments-date-field-row">
-        <span class=":uno: text-xs text-gray-600">发布时间</span>
+        <span class=":uno: text-xs text-[var(--ui-color-foreground-secondary,#4b5563)]"
+          >发布时间</span
+        >
         <DatePickerField
           v-slot="{ segments }"
           class=":uno: moments-date-field"
@@ -164,10 +166,17 @@ function reset() {
           >
         </DatePickerField>
       </div>
-      <p v-if="!valid" class=":uno: mt-2 text-xs text-red-600" role="alert">
+      <p
+        v-if="!valid"
+        class=":uno: mt-2 text-xs text-[var(--ui-color-danger,#dc2626)]"
+        role="alert"
+      >
         请选择完整的日期和时间
       </p>
-      <p v-else-if="draftScheduled" class=":uno: mt-2 text-xs text-gray-500">
+      <p
+        v-else-if="draftScheduled"
+        class=":uno: mt-2 text-xs text-[var(--ui-color-foreground-muted,#6b7280)]"
+      >
         定时发布：将在 {{ draftLabel }} 自动发布
       </p>
       <div class=":uno: moments-date-actions">

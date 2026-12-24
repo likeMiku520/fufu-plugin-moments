@@ -332,7 +332,9 @@ function handleKeydown(event: KeyboardEvent) {
 </script>
 
 <template>
-  <div class=":uno: card shrink overflow-hidden border rounded-md bg-white">
+  <div
+    class=":uno: card shrink overflow-hidden border border-[var(--ui-color-border,#e5e7eb)] rounded-md bg-[var(--ui-color-surface,#fff)]"
+  >
     <AttachmentSelectorModal
       v-if="attachmentSelectorModal"
       v-permission="['system:attachments:view']"
@@ -356,20 +358,24 @@ function handleKeydown(event: KeyboardEvent) {
         <li
           v-for="(media, index) in formState.spec.content.medium"
           :key="index"
-          class=":uno: inline-block overflow-hidden border rounded-md"
+          class=":uno: inline-block overflow-hidden border border-[var(--ui-color-border,#e5e7eb)] rounded-md"
         >
           <MediaCard :media="media" @remove="removeMedium"></MediaCard>
         </li>
       </ul>
     </div>
-    <div class=":uno: flex flex-wrap justify-between gap-2 bg-white px-3.5 py-2">
+    <div
+      class=":uno: flex flex-wrap justify-between gap-2 bg-[var(--ui-color-surface,#fff)] px-3.5 py-2"
+    >
       <div class=":uno: h-fit flex items-center gap-1">
         <button
           type="button"
-          class=":uno: group flex cursor-pointer items-center justify-center rounded-full p-2 hover:bg-sky-600/10"
+          class=":uno: group flex cursor-pointer items-center justify-center rounded-full p-2 hover:bg-[var(--ui-color-primary-soft,#e0f2fe)]"
           @click="addMediumVerify() && (attachmentSelectorModal = true)"
         >
-          <TablerPhoto class=":uno: size-full text-base text-gray-600 group-hover:text-sky-600" />
+          <TablerPhoto
+            class=":uno: size-full text-base text-[var(--ui-color-foreground-secondary,#4b5563)] group-hover:text-[var(--ui-color-primary-strong,#0284c7)]"
+          />
         </button>
         <EmotionAttachmentEditor
           v-model="formState.spec.emotion"
@@ -388,24 +394,24 @@ function handleKeydown(event: KeyboardEvent) {
           class=":uno: group flex cursor-pointer items-center justify-center rounded-full p-2"
           :class="
             formState.spec.visible === 'PRIVATE'
-              ? ':uno: hover:bg-red-600/10'
-              : ':uno: hover:bg-green-600/10'
+              ? ':uno: hover:bg-[var(--ui-color-danger-soft,#fee2e2)]'
+              : ':uno: hover:bg-[var(--ui-color-success-soft,#dcfce7)]'
           "
           @click="handleToggleVisible()"
         >
           <IconEyeOff
             v-if="formState.spec.visible === 'PRIVATE'"
-            class=":uno: size-full text-base text-gray-600 group-hover:text-red-600"
+            class=":uno: size-full text-base text-[var(--ui-color-foreground-secondary,#4b5563)] group-hover:text-[var(--ui-color-danger,#dc2626)]"
           />
           <IconEye
             v-else
-            class=":uno: size-full text-base text-gray-600 group-hover:text-green-600"
+            class=":uno: size-full text-base text-[var(--ui-color-foreground-secondary,#4b5563)] group-hover:text-[var(--ui-color-success,#16a34a)]"
           />
         </div>
 
         <button
           v-if="isUpdateMode"
-          class=":uno: h-7 inline-flex cursor-pointer items-center rounded px-3 text-gray-600 hover:bg-sky-600/10 hover:text-sky-600"
+          class=":uno: h-7 inline-flex cursor-pointer items-center rounded px-3 text-[var(--ui-color-foreground-secondary,#4b5563)] hover:bg-[var(--ui-color-primary-soft,#e0f2fe)] hover:text-[var(--ui-color-primary-strong,#0284c7)]"
           @click="handlerCancel"
         >
           <span class=":uno: text-xs"> 取消 </span>
