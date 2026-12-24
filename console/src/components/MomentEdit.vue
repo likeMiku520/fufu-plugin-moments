@@ -1,11 +1,13 @@
 <script lang="ts" setup>
 import { momentsConsoleApiClient, momentsCoreApiClient } from "@/api";
 import type { JsonPatchInner, Moment, MomentMedia, MomentMediaTypeEnum } from "@/api/generated";
+import EmotionAttachmentEditor from "@/components/EmotionAttachmentEditor.vue";
 import MediaCard from "@/components/MediaCard.vue";
 import ReleaseTimePicker from "@/components/ReleaseTimePicker.vue";
 import { useConsoleTagQueryFetch } from "@/composables/use-tag";
 import "@/styles/upvote-picker.scss";
 import type { MediaMoveDirection } from "@/types";
+import { normalizeEmotion } from "@/utils/emotional-attachment";
 import { IconEye, IconEyeOff, Toast, VButton, VDropdown, VDropdownItem, VLoading } from "@halo-dev/components";
 import type { AttachmentLike } from "@halo-dev/ui-shared";
 import type { VueEditor } from "@halo-dev/richtext-editor";
@@ -87,6 +89,7 @@ const releaseTimeChanged = computed(() => {
 
 const formState = ref<Moment>(cloneDeep(initMoment));
 const saving = ref<boolean>(false);
+const emotionLoading = ref(false);
 const attachmentSelectorModal = ref(false);
 const isUpdateMode = computed(() => !!formState.value.metadata.creationTimestamp);
 const isEditorEmpty = ref<boolean>(true);
@@ -139,10 +142,11 @@ const handlerCreateOrUpdateMoment = async () => {
   try {
     saving.value = true;
     queryEditorTags();
+    formState.value.spec.emotion = normalizeEmotion(formState.value.spec.emotion);
     if (isUpdateMode.value) {
-      handleUpdate();
+      await handleUpdate();
     } else {
-      handleSave(formState.value);
+      await handleSave(formState.value);
       handleReset();
     }
   } catch (error) {
@@ -189,6 +193,16 @@ const handleUpdate = async () => {
       value: formState.value.spec.visible || false,
     },
   ];
+
+  if (formState.value.spec.emotion) {
+    jsonPatchInner.push({
+      op: "add",
+      path: "/spec/emotion",
+      value: formState.value.spec.emotion,
+    });
+  } else if (props.moment?.spec.emotion) {
+    jsonPatchInner.push({ op: "remove", path: "/spec/emotion" });
+  }
 
   if (releaseTimeChanged.value && releaseTime.value) {
     jsonPatchInner.push({
@@ -319,6 +333,12 @@ const onAttachmentsSelect = async (attachments: AttachmentLike[]) => {
 };
 
 const saveDisable = computed(() => {
+  if (saving.value || emotionLoading.value) {
+    return true;
+  }
+  if (normalizeEmotion(formState.value.spec.emotion)) {
+    return false;
+  }
   const medium = formState.value.spec.content.medium;
   if (medium !== undefined && medium.length > 0 && medium.length <= 9) {
     return false;
@@ -328,6 +348,9 @@ const saveDisable = computed(() => {
   }
 
   if (isUpdateMode.value) {
+    if (props.moment?.spec.emotion) {
+      return false;
+    }
     const oldVisible = props.moment?.spec.visible;
     if (oldVisible != formState.value.spec.visible) {
       return false;
@@ -552,6 +575,11 @@ function handleKeydown(event: KeyboardEvent) {
             </template>
           </VDropdown>
         </div>
+        <EmotionAttachmentEditor
+          v-model="formState.spec.emotion"
+          :disabled="saving"
+          @update:loading="emotionLoading = $event"
+        />
       </div>
 
       <div class=":uno: flex flex-wrap items-center justify-end gap-2">

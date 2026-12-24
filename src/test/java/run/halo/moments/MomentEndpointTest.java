@@ -11,6 +11,7 @@ import org.mockito.ArgumentCaptor;
 import org.springframework.test.web.reactive.server.WebTestClient;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
+import run.halo.moments.followup.MomentFollowUpService;
 import run.halo.moments.service.MomentService;
 
 class MomentEndpointTest {
@@ -23,7 +24,7 @@ class MomentEndpointTest {
             .totalComment(0)
             .approvedComment(0)
             .build()));
-        var client = WebTestClient.bindToRouterFunction(new MomentEndpoint(service).endpoint())
+        var client = WebTestClient.bindToRouterFunction(new MomentEndpoint(service, mock(MomentFollowUpService.class)).endpoint())
             .build();
         var request = new MomentUpvoteRequest();
         request.setUpvote(42);
@@ -40,7 +41,7 @@ class MomentEndpointTest {
     void shouldListTagsOfMomentsOfEveryOwner() {
         var service = mock(MomentService.class);
         when(service.listAllTags(any())).thenReturn(Flux.just("日常", "游戏", "三角洲行动"));
-        var client = WebTestClient.bindToRouterFunction(new MomentEndpoint(service).endpoint())
+        var client = WebTestClient.bindToRouterFunction(new MomentEndpoint(service, mock(MomentFollowUpService.class)).endpoint())
             .build();
 
         client.get().uri("/tags").exchange()
@@ -59,7 +60,7 @@ class MomentEndpointTest {
     void shouldFilterTagsByKeyword() {
         var service = mock(MomentService.class);
         when(service.listAllTags(any())).thenReturn(Flux.just("日常", "游戏", "三角洲行动"));
-        var client = WebTestClient.bindToRouterFunction(new MomentEndpoint(service).endpoint())
+        var client = WebTestClient.bindToRouterFunction(new MomentEndpoint(service, mock(MomentFollowUpService.class)).endpoint())
             .build();
 
         client.get().uri("/tags?name=游戏").exchange()
